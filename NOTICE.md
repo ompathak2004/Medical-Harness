@@ -4,7 +4,7 @@ The [MIT license](LICENSE) covers medical-harness application code and documenta
 
 ## BodyParts3D anatomy data
 
-The regional GLB files and structure metadata in `static/assets/atlas/` are derived from [BodyParts3D](https://lifesciencedb.jp/bp3d/), © The Database Center for Life Science, under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The geometry has been simplified, regrouped into twelve focused scenes, dequantized, and recompressed. Attribution and a license link are also displayed in the anatomy viewer. `manifest.json` records source revision and SHA-256 hashes; `scripts/build_atlas.mjs` reproduces the packs from the attributed source assets in Git history.
+The regional GLB files and structure metadata in `static/assets/atlas/` are derived from [BodyParts3D](https://lifesciencedb.jp/bp3d/), © The Database Center for Life Science, under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The geometry has been simplified, regrouped into twelve focused scenes, dequantized, and recompressed. Attribution and a license link are also displayed in the anatomy viewer. [the atlas manifest](static/assets/atlas/manifest.json) records source revision and SHA-256 hashes; `scripts/build_atlas.mjs` reproduces the packs from the attributed source assets in Git history.Rebuild the atlas packs with `npm run build:anatomy`; the recorded source revision must be available in your local Git history.
 
 The conversion pipeline uses assets from [anatomy-lab](https://github.com/MrH0v0/anatomy-lab), which is MIT licensed. See its repository for its license and source pipeline.
 
@@ -12,7 +12,7 @@ The previous full-body runtime assets and viewer are removed. The underlying lic
 
 ## Bundled browser libraries
 
-Three.js and its Meshopt decoder are bundled locally. Their MIT notices are retained in `static/vendor-licenses/` and the generated bundle notice. Build tooling is pinned in `package-lock.json`.
+Three.js and its Meshopt decoder are bundled locally. Full MIT notices are retained for [Three.js](static/vendor-licenses/three-MIT.txt) and [Meshoptimizer](static/vendor-licenses/meshoptimizer-MIT.txt), with additional notices in generated bundles.
 
 Selected [Lucide](https://lucide.dev/) icons use the ISC license. [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) is self-hosted under the SIL Open Font License 1.1. Their full notices are in `static/vendor-licenses/`. The eye-pressure schematic is an original application asset. The active m monogram is an SVG adaptation of the approved OpenAI-generated concept preserved in `docs/brand/`; it is not an Adobe or stock asset. No generated squirrel image is included.
 
