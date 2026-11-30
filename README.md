@@ -51,20 +51,16 @@ cp .env.example .env
 ```
 
 On Windows PowerShell, use `Copy-Item .env.example .env`.
-Environment variables set in your shell override values in `.env`.
 
 Set `CEREBRAS_API_KEY` and `MEDISEARCH_API_KEY` in `.env`, then start the app:
-Missing or empty provider keys cause a settings validation error at startup.
 
 ```bash
 uv run medical-harness
 ```
 
-Refreshing the page clears the current conversation; the app has no durable conversation history.
 
 Open <http://localhost:8080>. Check <http://localhost:8080/api/health> if the page does not load. The interactive API reference is at <http://localhost:8080/docs>.
 
-If port 8080 is busy, set `PORT=8081` in `.env`, restart the app, and open <http://localhost:8081>.
 
 The `.env` file is ignored by Git. Do not commit keys or put them in screenshots, issues, or pull requests. Tests use fake keys and do not call the paid APIs.
 
@@ -108,12 +104,8 @@ npm run test:browser
 ```
 Windows browser tests use installed Google Chrome. Linux and macOS use Playwright Chromium.
 
-The app has no built-in user authentication; review the [deployment](docs/DEPLOYMENT.md) and [security](SECURITY.md) guidance before publishing it.
-For UI changes, check desktop and mobile widths, both themes, keyboard navigation, and reduced-motion behavior.
 
-Commit rebuilt `static/dist/` and `static/build.json` alongside frontend source changes.
 
-Stop any existing development server on port 8080 before browser tests so Playwright starts its fake-key test server.
 
 Node 22+ is needed only to change or test the frontend. Self-hosted bundles and regional GLBs are checked in, so Python deployments do not need npm. Playwright always starts an isolated local test server with fake provider keys. CI runs Python checks and browser checks in parallel, caches locked dependencies, and cancels superseded runs. It rejects stale or untracked bundles. Optional live evaluations require `--live`; see [the evaluation guide](docs/EVALUATION.md).
 
