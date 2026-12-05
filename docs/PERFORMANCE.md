@@ -22,7 +22,7 @@ A single live synthetic BMI-definition smoke test completed with reviewed, cited
 
 ## Reproduce
 
-Run `npm ci --ignore-scripts`, `npm run build`, `npm run check:anatomy`, `uv run pytest -q`, and `npm run test:browser`. Browser fixtures use fake keys and intercepted synthetic responses. Generated screenshots are in `docs/media/`.
+Run `npm ci --ignore-scripts`, `npm run build`, `npm run check:anatomy`, `uv run pytest -q`, and `npm run test:browser`. Browser fixtures use fake keys and intercepted synthetic responses. Set `SAVE_SCREENSHOTS=1` to keep review screenshots in `test-results/screenshots/`, which Git ignores.
 
 For live latency/token measurements, use the explicit synthetic evaluation runner described in [EVALUATION.md](EVALUATION.md). Keep model, budgets, cases and cache state comparable. To measure cold/warm Vercel behavior and traffic capacity, collect repeated runs on the intended deployment tier; local results cannot establish those limits.
 

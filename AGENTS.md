@@ -43,8 +43,8 @@ This file is the short starting point for coding agents. Follow the user's curre
 - For API changes: update `app/schemas.py`, [docs/API.md](docs/API.md), frontend parsing, and focused tests.
 - For pipeline or prompt changes: add or update tests for emergency, clarification, evidence failure, and review failure where relevant.
 - For configuration changes: update `.env.example` and [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
-- For visual changes: inspect desktop and narrow mobile widths in both themes and update the screenshots when the published UI changes.
-- For a new patient tool: add a `tools-catalog.js` entry, a definition in a group file (`tools-child.js`, `tools-logs.js`, or `tools-sheets.js`), a browser spec, and a desktop-light and mobile-dark screenshot pair under `docs/media/`. Keep the tool key equal to the backend key.
+- For visual changes: inspect desktop and narrow mobile widths in both themes. `SAVE_SCREENSHOTS=1` keeps review screenshots in `test-results/screenshots/`; do not commit screenshots.
+- For a new patient tool: add a `tools-catalog.js` entry, a definition in a group file (`tools-child.js`, `tools-logs.js`, or `tools-sheets.js`), and a browser spec that checks desktop and narrow mobile widths in both themes. Keep the tool key equal to the backend key.
 - Run `uv run pytest -q` and `git diff --check` before committing.
 - For browser changes, run `npm run build`, `npm run check:anatomy`, and `npm run test:browser`. Keep generated bundles in the same commit as their source.
 

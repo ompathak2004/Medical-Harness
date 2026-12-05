@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { docScreenshot, clipboardText } from './fixtures.js';
+import { reviewScreenshot, clipboardText } from './fixtures.js';
 
 // Children's tools: child_dose_check, growth_percentile (+ child_bmi_percentile), ors_planner.
 // Most tests mock POST /api/tools/{key} with synthetic numbers; the "real backend" tests at the end do not.
@@ -158,7 +158,7 @@ for (const [key, sc] of Object.entries(SCENARIOS)) {
         if ((size === 'desktop' && theme === 'light') || (size === 'mobile' && theme === 'dark')) {
           await result.locator('.tool-summary').scrollIntoViewIfNeeded();
           await dialog.evaluate(el => { el.scrollTop = el.querySelector('.tool-result').offsetTop - 120; });
-          await docScreenshot(page, { path: `docs/media/tool-${key}-${size}-${theme}.png` });
+          await reviewScreenshot(page, { name: `tool-${key}-${size}-${theme}.png` });
         }
         await page.keyboard.press('Escape');
         await expect(dialog).toBeHidden();

@@ -1,5 +1,6 @@
-export async function docScreenshot(page, options) {
-  if (process.env.UPDATE_DOC_SCREENSHOTS === '1') await page.screenshot(options);
+/** Saves a review screenshot under test-results/screenshots/ (ignored by Git) when SAVE_SCREENSHOTS=1. */
+export async function reviewScreenshot(page, { name, ...options }) {
+  if (process.env.SAVE_SCREENSHOTS === '1') await page.screenshot({ ...options, path: `test-results/screenshots/${name}` });
 }
 
 export async function clipboardText(page) {

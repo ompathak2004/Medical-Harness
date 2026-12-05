@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { docScreenshot, clipboardText } from './fixtures.js';
+import { reviewScreenshot, clipboardText } from './fixtures.js';
 
 // The five log and reading tools. POST /api/tools/{key} is mocked with synthetic fixtures that mirror the
 // backend result shapes (docs/API.md), except the last block, which runs against the real backend.
@@ -900,7 +900,7 @@ for (const key of KEYS) {
         if ((size === 'desktop' && theme === 'light') || (size === 'mobile' && theme === 'dark')) {
           await dialog.locator('.tool-figure').first().scrollIntoViewIfNeeded();
           await dialog.evaluate(el => { el.scrollTop = Math.max(0, el.querySelector('.tool-figure').getBoundingClientRect().top - el.querySelector('.tool-header').getBoundingClientRect().bottom + el.scrollTop - 12); });
-          await docScreenshot(page, { path: `docs/media/tool-${key}-${size}-${theme}.png` });
+          await reviewScreenshot(page, { name: `tool-${key}-${size}-${theme}.png` });
         }
         await page.keyboard.press('Escape');
         expect(errors).toEqual([]);

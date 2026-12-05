@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { TOOL_CATALOG, TOOL_GROUPS } from '../../static/js/tools-catalog.js';
-import { docScreenshot, clipboardText } from './fixtures.js';
+import { reviewScreenshot, clipboardText } from './fixtures.js';
 
 // POST /api/tools/{key} is mocked throughout: these tests cover the shell, not the backend.
 const RECEIVED_AT = '2026-10-25T18:42:00+00:00';
@@ -66,7 +66,7 @@ for (const theme of ['light', 'dark']) {
       await expect(page.locator('.home-tools')).toBeVisible();
       expect(await noOverflow(page)).toBe(true);
       expect(requests.some(url => /tools-.*\.js/.test(url))).toBe(false);
-      await docScreenshot(page, { path: `docs/media/${size}-${theme}.png` });
+      await reviewScreenshot(page, { name: `${size}-${theme}.png` });
 
       const trigger = page.locator('#tools-btn');
       expect((await trigger.boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -83,7 +83,7 @@ for (const theme of ['light', 'dark']) {
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
       expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-      await docScreenshot(page, { path: `docs/media/tools-catalogue-${size}-${theme}.png` });
+      await reviewScreenshot(page, { name: `tools-catalogue-${size}-${theme}.png` });
 
       await dialog.getByRole('button', { name: /Child fever-medicine amount/ }).click();
       await expect(dialog.getByRole('heading', { name: 'Child fever-medicine amount' })).toBeFocused();
