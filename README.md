@@ -6,10 +6,6 @@ Ask a health question and get an evidence-grounded answer with source articles. 
 
 > medical-harness provides educational information, not a diagnosis or a substitute for a clinician. For emergencies, contact local emergency services.
 
-![medical-harness home screen in light theme](docs/media/desktop-light.png)
-
-[Desktop and mobile screenshots](docs/VISUALS.md)
-
 ## What you can do
 
 - Adjust your time zone and optional country using the globe button beside the question box.
@@ -119,4 +115,4 @@ Docker and DigitalOcean deployment notes are in [docs/DEPLOYMENT.md](docs/DEPLOY
 
 The application code is [MIT licensed](LICENSE). The included BodyParts3D-derived anatomy data is licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [NOTICE.md](NOTICE.md) for attribution and asset details.
 
-See [browser screenshots](docs/VISUALS.md) and [the API contract](docs/API.md).
+See [what the browser tests check](docs/VISUALS.md) and [the API contract](docs/API.md).
