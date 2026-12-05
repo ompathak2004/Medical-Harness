@@ -6,9 +6,9 @@ Ask a health question and get an evidence-grounded answer with source articles. 
 
 > medical-harness provides educational information, not a diagnosis or a substitute for a clinician. For emergencies, contact local emergency services.
 
-[![A question about eye pressure answered with sources, from the demo video](docs/media/demo-poster.jpg)](docs/media/demo.mp4)
+[![A question about eye pressure answered with sources, from the demo video](docs/media/demo-poster.jpg)](https://drive.google.com/file/d/1iHrNMEN63WHi2qUJSNb6foEjwxZr5q8r/view)
 
-[Watch the 6-minute demo](docs/media/demo.mp4) of the live site. It is captioned and has no sound.
+[Watch the 6-minute demo](https://drive.google.com/file/d/1iHrNMEN63WHi2qUJSNb6foEjwxZr5q8r/view) of the live site on Google Drive (captioned, no sound), or [download the 1080p MP4](https://github.com/ompathak2004/Medical-Harness/raw/main/docs/media/demo.mp4) (23 MB).
 
 ## What you can do
 
