@@ -6,6 +6,10 @@ Ask a health question and get an evidence-grounded answer with source articles. 
 
 > medical-harness provides educational information, not a diagnosis or a substitute for a clinician. For emergencies, contact local emergency services.
 
+[![A question about eye pressure answered with sources, from the demo video](docs/media/demo-poster.jpg)](docs/media/demo.mp4)
+
+[Watch the 6-minute demo](docs/media/demo.mp4) of the live site. It is captioned and has no sound.
+
 ## What you can do
 
 - Adjust your time zone and optional country using the globe button beside the question box.
